@@ -39,7 +39,6 @@ html {
 body.loaded .content {
     opacity: 1;
 }
-
 /* CABEÇALHO */
 
 header {
@@ -49,73 +48,75 @@ header {
     left: 0;
     width: 100%;
     padding: 10px 28px;
-    color: #fff;
-    background: transparent;
-    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #172b43;
+    background: #ffffff;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
     z-index: 1000;
     font-family: 'Inter', Arial, sans-serif;
-    box-shadow: none;
+    box-shadow: 0 2px 12px rgba(7, 29, 56, 0.07);
 }
 
 header.scrolled {
-    background-color: rgba(11, 46, 89, 0.97);
-    box-shadow: 0 4px 18px rgba(7, 29, 56, 0.18);
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(7, 29, 56, 0.12);
 }
 
 header h1 {
     margin: 0;
-    font-size: 24px;
+    font-size: 1.5em;
     font-weight: 700;
+    color: #0b2e59;
     transition: transform 0.3s ease;
 }
 
 header.scrolled h1 {
-    transform: scale(1.03);
+    transform: none;
 }
 
-/* MENU */
-
 #burguermenu {
-    transition: transform 0.3s ease;
-    font-size: 3em;
-    color: #25a9e8;
+    font-size: 2.5em !important;
+    color: #1264c5 !important;
     cursor: pointer;
+    transition: transform 0.3s ease;
 }
 
 #burguermenu:hover {
-    transform: scale(1.12);
+    transform: scale(1.08);
 }
 
 .menu {
     display: none;
+    position: absolute;
+    top: 68px;
+    right: 20px;
+    left: auto;
+    min-width: 240px;
+    padding: 12px;
     background: #ffffff;
     border: 1px solid #e1e9f2;
     border-radius: 12px;
-    position: absolute;
-    top: 90px;
-    left: 20px;
-    min-width: 240px;
-    padding: 12px;
-    box-shadow: 0 12px 30px rgba(7, 29, 56, 0.16);
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 10px 28px rgba(7, 29, 56, 0.14);
 }
 
 .menu.open {
     display: block;
     transform: translateY(4px);
-    box-shadow: 0 12px 30px rgba(7, 29, 56, 0.18);
 }
 
 .menu a {
     display: block;
-    text-decoration: none;
-    font-family: 'Inter', Arial, sans-serif;
     padding: 11px 13px;
-    font-size: 0.95em;
     margin: 3px 0;
-    color: #1264c5;
     border-radius: 8px;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    color: #1264c5;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 0.95em;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 .menu a:hover {
@@ -125,10 +126,24 @@ header.scrolled h1 {
     transform: none;
 }
 
-a {
-    transition: color 0.25s ease, background-color 0.25s ease;
-}
+@media screen and (max-width: 600px) {
+    header {
+        padding: 10px 16px;
+    }
 
+    header h1 {
+        font-size: 1.2em !important;
+    }
+
+    #burguermenu {
+        font-size: 2.2em !important;
+    }
+
+    .menu {
+        right: 12px;
+        min-width: 220px;
+    }
+}
 /* BOTÕES */
 
 button {

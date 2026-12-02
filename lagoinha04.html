@@ -1,320 +1,1234 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7E51PG14WJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-7E51PG14WJ');
-</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="shortcut icon" href="b9998715-c020-44fe-b463-79dcab526c0f.jpg" type="image/x-icon">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-  <title>Pesquisa Lagoinha</title>
-  <style>
+  <meta name="theme-color" content="#ffffff">
 
-    body, html {
+  <title>Conte a sua história | Fundação Pesquisa Lagoinha</title>
+
+  <link rel="icon" type="image/jpeg" href="b9998715-c020-44fe-b463-79dcab526c0f.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #1264c5;
+      --blue-dark: #0b2e59;
+      --blue-deep: #071d38;
+      --blue-light: #eaf3ff;
+      --blue-pale: #f5f8fc;
+      --cyan: #25a9e8;
+      --text: #172b43;
+      --muted: #64758b;
+      --background: #f5f8fc;
+      --border: #e1e9f2;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(11, 46, 89, 0.09);
+    }
+
+    * {
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
-      background-color: rgb(230, 227, 227);
-    }
-
-    .content {
-  opacity: 0; 
-  transition: opacity 1.5s ease-in-out; 
-}
-
-body.loaded .content {
-  opacity: 1; 
-}
-
-header {
-      height: 78px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 10px 20px;
       box-sizing: border-box;
-      color: #fff;
-      background-color: transparent; 
-      transition: background-color 1s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .header {
+      height: 82px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid rgba(225, 233, 242, 0.8);
+      position: sticky;
+      top: 0;
       z-index: 1000;
-     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(14px);
     }
 
-    header.scrolled {
-      background-color: rgba(26, 130, 248, 0.925);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-        }
-
-    header h1 {
-      margin: 0;
-      font-size: 24px;
-      transition: transform 0.3s ease;
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    header.scrolled h1 {
-  transform: scale(1.1);
-}
-
-
-.menu.open {
-  display: block;
-  transform: translateY(10px); 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-}
-
-    .text01:hover {
-        transform: scale(1.1);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
-  i {
-    transition: transform 0.7s ease;
-    font-size: 3em;
-  }
+    .brand img {
+      width: 49px;
+      height: 49px;
+      object-fit: contain;
+    }
 
-  i:hover {
-    transform: scale(1.3);
-    cursor: pointer;
-  }
+    .brand-name {
+      color: var(--blue-dark);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.35px;
+    }
 
-  .menu{
-   display: none;
-   background-color: antiquewhite;
-   border-radius: 15px;
-   position: absolute;
-   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-  }
+    .brand-name span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
 
-  .menu a {
-    text-decoration: none;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 
-    'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    padding: 5px;
-    font-size: 1.2em;
-    margin: 5px;
-    color: rgb(68, 94, 241);
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
-  
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
 
-  a:hover {
-    background-color: rgb(245, 206, 155);
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3); 
-  }
+    .nav a {
+      color: #53657b;
+      font-size: 12px;
+      font-weight: 600;
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
 
-  img {
-    transition: 0.7s ease;
-  }
+    .nav a:hover,
+    .nav a.active {
+      color: var(--blue);
+    }
 
-  img:hover {
-    transform: scale(1.2);
-  }
+    .nav a.active {
+      position: relative;
+    }
 
-  .los4masgrandes {
-    width: 78vw;
-    border-radius: 11px;
-    margin: 0 auto;
-    display: block;
-    background-color: white;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-  }
- 
-  .los4masgrandes01 {
-    width: 62vw;
-    border-radius: 11px;
-    margin: 0 auto;
-    display: block;
-    background-color: white;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-  }
+    .nav a.active::after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      background: var(--blue);
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      border-radius: 4px;
+    }
 
-  .los4masgrandes02 {
-    width: 62vw;
-    border-radius: 11px;
-    margin: 0 auto;
-    display: block;
-    background-color: white;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-  }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--blue-dark);
+      font-size: 27px;
+      cursor: pointer;
+    }
 
-  .los4masgrandes03 {
-    width: 62vw;
-    border-radius: 11px;
-    margin: 0 auto;
-    display: block;
-    background-color: white;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-  }
- 
-  .los4masgrandes04 {
-    width: 62vw;
-    border-radius: 11px;
-    margin: 0 auto;
-    display: block;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
-    background-color: white;
-  }
+    /* HERO */
 
-  img {
-    box-shadow: 0 8px 20px black;
-  }
+    .hero {
+      min-height: 470px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
 
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.91) 0%,
+          rgba(255, 255, 255, 0.78) 34%,
+          rgba(255, 255, 255, 0.40) 61%,
+          rgba(255, 255, 255, 0.08) 100%
+        ),
+        url("Lagoinha-Igreja-Matriz-Nossa-Senhora-da-Conceição-03.jpg")
+        center 48% / cover no-repeat;
+    }
 
-  @media screen and (max-width: 400px) { 
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      padding: 80px 0 100px;
+    }
 
-.text01 {
-  font-size: 1.8em !important;
-}            
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
 
-p {
-  padding-left: 4px !important;
-  padding-right: 4px !important;
-}
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--cyan);
+      border-radius: 4px;
+    }
 
-video {
-  width: 94vw;
-}
+    .hero h1 {
+      color: var(--blue-deep);
+      font-size: clamp(38px, 5.3vw, 63px);
+      line-height: 1.08;
+      letter-spacing: -2.8px;
+      font-weight: 800;
+      max-width: 620px;
+      margin-bottom: 22px;
+    }
 
-}
+    .hero h1 span {
+      color: var(--blue);
+    }
 
+    .hero p {
+      max-width: 510px;
+      color: #52657b;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 21px;
+      color: white;
+      background: var(--blue);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(18,100,197,.2);
+      transition: .25s ease;
+    }
+
+    .primary-button:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(18,100,197,.25);
+    }
+
+    .primary-button span {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    /* INTRODUÇÃO */
+
+    .intro {
+      padding: 95px 0 90px;
+      background: var(--background);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .intro-image {
+      height: 390px;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--blue-light);
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      padding: 13px 16px;
+      border-radius: 7px;
+      background: rgba(7,29,56,.82);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .intro-copy .eyebrow {
+      margin-bottom: 16px;
+    }
+
+    .intro-copy h2 {
+      color: var(--blue-deep);
+      font-size: clamp(28px, 3.3vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .intro-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .intro-highlight {
+      border-left: 3px solid var(--cyan);
+      padding: 4px 0 4px 18px;
+      margin-top: 25px;
+      color: var(--blue-dark);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    /* CONTRIBUIÇÕES */
+
+    .contribute {
+      padding: 92px 0 100px;
+      background: white;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 43px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      color: var(--blue-deep);
+      font-size: clamp(28px, 3.5vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.4px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contribution-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .contribution-item {
+      padding: 29px 27px 31px;
+      background: var(--blue-pale);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: .25s ease;
+    }
+
+    .contribution-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #c7dcf5;
+    }
+
+    .contribution-icon {
+      width: 47px;
+      height: 47px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 22px;
+      margin-bottom: 23px;
+    }
+
+    .contribution-item h3 {
+      color: var(--blue-dark);
+      font-size: 16px;
+      font-weight: 750;
+      margin-bottom: 10px;
+    }
+
+    .contribution-item p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    /* CHAMADA */
+
+    .callout {
+      padding: 75px 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(37,169,232,.2), transparent 32%),
+        linear-gradient(115deg, #0b2e59, #0a417f 70%, #1264c5);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .callout::before {
+      content: "";
+      position: absolute;
+      width: 370px;
+      height: 370px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      right: -100px;
+      top: -180px;
+    }
+
+    .callout::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      right: 80px;
+      bottom: -190px;
+    }
+
+    .callout-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .callout-copy {
+      max-width: 650px;
+    }
+
+    .callout .eyebrow {
+      color: #8dd8ff;
+    }
+
+    .callout .eyebrow::before {
+      background: #8dd8ff;
+    }
+
+    .callout h2 {
+      font-size: clamp(27px, 3.5vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 16px;
+    }
+
+    .callout p {
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 590px;
+    }
+
+    .callout-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 15px 22px;
+      background: white;
+      color: var(--blue-dark);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .25s ease;
+    }
+
+    .callout-button:hover {
+      background: #eaf3ff;
+      transform: translateY(-2px);
+    }
+
+    /* CONTATO */
+
+    .contact {
+      padding: 95px 0 100px;
+      background: var(--background);
+    }
+
+    .contact-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .contact-header .eyebrow {
+      justify-content: center;
+    }
+
+    .contact-header h2 {
+      color: var(--blue-deep);
+      font-size: clamp(29px, 3.5vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .contact-header p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-main {
+      padding: 34px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 12px 35px rgba(11,46,89,.045);
+    }
+
+    .contact-main h3 {
+      color: var(--blue-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .contact-main > p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .email-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: .2s ease;
+    }
+
+    .email-link:hover,
+    .person-link:hover {
+      border-color: #a9c9ed;
+      background: var(--blue-pale);
+    }
+
+    .contact-symbol {
+      width: 39px;
+      height: 39px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 8px;
+      color: var(--blue);
+      background: var(--blue-light);
+      font-size: 17px;
+    }
+
+    .contact-detail small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .contact-detail strong {
+      display: block;
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-people {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .person-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: .2s ease;
+    }
+
+    .person-link .contact-symbol {
+      background: #e9f8f1;
+      color: #168451;
+    }
+
+    .person-link .contact-detail strong {
+      font-size: 13px;
+    }
+
+    .whatsapp-note {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 6px;
+      padding-left: 3px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: var(--blue-deep);
+      color: white;
+      padding: 47px 0 22px;
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .footer-brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: white;
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .footer-brand span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,.55);
+      font-size: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,.7);
+      font-size: 11px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,255,255,.48);
+      font-size: 10px;
+    }
+
+    /* ANIMAÇÕES */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 900px) {
+      .nav {
+        gap: 17px;
+      }
+
+      .nav a {
+        font-size: 11px;
+      }
+
+      .intro-grid {
+        gap: 40px;
+      }
+
+      .callout-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 36px, 560px);
+      }
+
+      .header {
+        height: 72px;
+      }
+
+      .brand img {
+        width: 43px;
+        height: 43px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 18px 24px 24px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 25px rgba(11,46,89,.08);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav a {
+        width: 100%;
+        padding: 13px 0;
+        font-size: 13px;
+        border-bottom: 1px solid #edf1f6;
+      }
+
+      .nav a:last-child {
+        border-bottom: 0;
+      }
+
+      .nav a.active::after {
+        display: none;
+      }
+
+      .hero {
+        min-height: 510px;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.70) 55%,
+            rgba(255, 255, 255, 0.25) 100%
+          ),
+          url("Lagoinha-Igreja-Matriz-Nossa-Senhora-da-Conceição-03.jpg")
+          center / cover no-repeat;
+      }
+
+      .hero-content {
+        padding: 75px 0 85px;
+      }
+
+      .hero h1 {
+        font-size: clamp(39px, 10vw, 52px);
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .intro,
+      .contribute,
+      .contact {
+        padding: 70px 0;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .intro-image {
+        height: 290px;
+      }
+
+      .intro-copy h2,
+      .section-heading h2 {
+        font-size: 31px;
+      }
+
+      .contribution-list {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .contribution-item {
+        padding: 23px;
+      }
+
+      .contribution-icon {
+        margin-bottom: 15px;
+      }
+
+      .callout {
+        padding: 65px 0;
+      }
+
+      .callout h2 {
+        font-size: 31px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-main {
+        padding: 25px 21px;
+      }
+
+      .footer-main {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 15px 20px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
+
 <body>
-  
-<div class="content">
-  <header id="header" style="display: inline-block;">
-    <br>
-    <h1 class="text01" style="transition: transform 0.7s ease;
-     font-size: 2em; display: inline-block;">Pesquisa Lagoinha</h1>
-     <br><br>
-     <i class="material-icons" id="burguermenu" style="display: 
-     inline-block; font-size: 3em; color: rgb(46, 162, 240);"
-     onclick="toggleMenu()"> menu </i>
 
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header-inner">
 
-     <div class="menu" id="menu">
-      <br>
-      <a href="index.html">§ Página Inicial</a>
-      <br><br>
-      <a href="lagoinha02.html">§ Lagoinha: a história</a>
-      <br><br>
-      <a href="lagoinha03.html">§ Conte a sua história</a>
-      <br><br>
-      <a href="lagoinha04.html">§ Fundadores</a>
-       <br><br>
-       <a href="lagoinha05.html">§ Patrocinadores</a>
-       <br><br>
-  </div>
+      <a href="index.html" class="brand" aria-label="Fundação Pesquisa Lagoinha - Página inicial">
+        <img src="b9998715-c020-44fe-b463-79dcab526c0f.jpg" alt="Logotipo da Fundação Pesquisa Lagoinha">
+        <div class="brand-name">
+          FUNDAÇÃO PESQUISA
+          <span>Lagoinha · SP</span>
+        </div>
+      </a>
 
-  </header>
-     
-  <br><br><br><br>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
 
-<div class="content">
-<div class="los4masgrandes">
-  <h2 style="color:
-  rgba(26, 130, 248, 0.925); font-family: 'Trebuchet MS', 
- 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial,
-  sans-serif; font-size: 2.4em; padding: 10px; text-align:
-   center;">Os Fundadores</h2>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Início</a>
+        <a href="lagoinha02.html">A Fundação</a>
+        <a href="lagoinha03.html" class="active">Conte sua história</a>
+        <a href="lagoinha04.html">Fundadores</a>
+        <a href="lagoinha05.html">Patrocinadores</a>
+      </nav>
 
-
-<p  style="text-align: center; font-family: 'Trebuchet MS',
-'Lucida Sans Unicode', 'Lucida Grande',
- 'Lucida Sans', Arial, sans-serif; text-align: center; align-items: center;
- color: rgba(26, 130, 248, 0.925); 
- padding: 0px 0px 0px 10px; font-size: 1.2em;">
-  Esta página é dedicada a todos os coloboradores e
-   idealizadores da Fundação Pesquisa Lagoinha, 
-   que tornaram a manutenção
-   e a revelação da identidade histórica de Lagoinha possível.
- </p>
- <br>
- </div>
-
-
-    <br><br><br>
-
-    <div class="los4masgrandes01">
-   <img  style="height: 300px; width: 200px; display: block; margin: 0 auto; border-radius: 10px;"
-    src="4f5eea54-6440-40fc-98de-828ac716c735.jpg"
-     alt="Fundador João Paulo Rodrigues Cezar">
-
-    <br>
-     <p style="text-align: center; font-family: 'Times New Roman', Times, serif;
-     font-size: 1.25em;">Fundador, pesquisador e historiador <br> João Cezar</p>
-    <br>
     </div>
-  <br><br>
+  </header>
 
 
-  <div class="los4masgrandes03">
-   <img  style="height: 300px; width: 200px; display: block; margin: 0 auto; border-radius: 10px;" 
-   src="dfd487d0-b903-435b-afcb-430a091c2ab3.jpg"
-    alt="Fundador Altair Viana da Silva">
+  <main>
 
-   <br>
-   <p style="text-align: center; font-family: 'Times New Roman', Times, serif;
-     font-size: 1.25em; border-radius: 10px;">
-   Fundador, pesquisador e historiador <br> Altair Viana da Silva
-   </p>
-   <br>
-</div>
-<br>
-   <div class="los4masgrandes04">
-   <img  style="height: 300px; width: 200px; display: block; margin: 0 auto; border-radius: 10px;"  
-   src="5bafe067-68f3-4e44-b98c-51ed2a818379.jpg" 
-   alt="Colaborador João Pedro Saes Cezar">
-    <br>
-    <p style="text-align: center; font-family: 'Times New Roman', Times, serif;
-    font-size: 1.25em;">Pesquisador, programador e redator  <br> João Pedro Saes Cezar</p>
-    <br>
-</div>
-    <br><br><br>
-</div>
+    <!-- APRESENTAÇÃO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Memória e identidade</div>
+
+          <h1>
+            Conte a sua <span>história.</span>
+          </h1>
+
+          <p>
+            A história de Lagoinha não está apenas nos livros e documentos.
+            Ela também vive nas lembranças, fotografias e relatos de quem
+            conhece a cidade e fez parte de sua trajetória.
+          </p>
+
+          <a href="#como-contribuir" class="primary-button">
+            Quero contribuir <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- OBJETIVO DA INICIATIVA -->
+    <section class="intro">
+      <div class="container intro-grid">
+
+        <div class="intro-image reveal">
+          <img
+            src="368746006_770431608422530_2731281633949194068_n.jpg"
+            alt="Imagem relacionada à cidade de Lagoinha"
+            loading="lazy"
+          >
+          <div class="image-caption">
+            Preservar o passado é também construir o futuro.
+          </div>
+        </div>
+
+        <div class="intro-copy reveal">
+          <div class="eyebrow">Uma história construída por todos</div>
+
+          <h2>
+            Cada lembrança ajuda a compreender quem somos.
+          </h2>
+
+          <p>
+            A Fundação Pesquisa Lagoinha busca reunir e compartilhar
+            informações sobre a história do município, contribuindo para
+            compreender sua formação e preservar sua memória.
+          </p>
+
+          <p>
+            Para isso, documentos, fotografias, registros antigos e relatos
+            de moradores podem representar fontes importantes de informação.
+            Muitas vezes, histórias que atravessaram gerações ainda não foram
+            registradas ou divulgadas.
+          </p>
+
+          <div class="intro-highlight">
+            Queremos conhecer essas histórias e reunir diferentes registros
+            que ajudem a contar a trajetória de Lagoinha.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- COMO CONTRIBUIR -->
+    <section class="contribute" id="como-contribuir">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">Sua participação</div>
+
+          <h2>
+            O que você pode compartilhar?
+          </h2>
+
+          <p>
+            Qualquer informação relevante sobre a cidade pode contribuir
+            para a pesquisa. Alguns exemplos de materiais que podem ajudar:
+          </p>
+        </div>
+
+        <div class="contribution-list">
+
+          <article class="contribution-item reveal">
+            <div class="contribution-icon">▤</div>
+            <h3>Documentos e registros</h3>
+            <p>
+              Documentos antigos, cartas, jornais, registros públicos,
+              publicações e outros materiais que ajudem a compreender
+              a formação do município.
+            </p>
+          </article>
+
+          <article class="contribution-item reveal">
+            <div class="contribution-icon">▧</div>
+            <h3>Fotografias e imagens</h3>
+            <p>
+              Fotografias de ruas, construções, eventos, famílias,
+              personalidades e momentos que marcaram a história de Lagoinha.
+            </p>
+          </article>
+
+          <article class="contribution-item reveal">
+            <div class="contribution-icon">◉</div>
+            <h3>Relatos e lembranças</h3>
+            <p>
+              Histórias de família, acontecimentos locais, memórias de
+              moradores e informações transmitidas entre gerações.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CHAMADA PARA PARTICIPAÇÃO -->
+    <section class="callout">
+      <div class="container callout-inner">
+
+        <div class="callout-copy reveal">
+          <div class="eyebrow">Faça parte desse registro</div>
+
+          <h2>
+            A memória de Lagoinha merece ser preservada.
+          </h2>
+
+          <p>
+            Se você possui documentos, fotografias ou informações sobre
+            a história do município, entre em contato com a Fundação.
+            Sua contribuição pode ajudar a preservar registros importantes
+            para as próximas gerações.
+          </p>
+        </div>
+
+        <a href="#contato" class="callout-button">
+          Entre em contato →
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- CONTATOS -->
+    <section class="contact" id="contato">
+      <div class="container">
+
+        <div class="contact-header reveal">
+          <div class="eyebrow">Fale conosco</div>
+
+          <h2>
+            Vamos conversar?
+          </h2>
+
+          <p>
+            Entre em contato para compartilhar documentos e histórias,
+            esclarecer dúvidas ou conversar sobre possibilidades de
+            apoio e patrocínio à iniciativa.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-main reveal">
+            <h3>Contato da Fundação</h3>
+
+            <p>
+              Você também pode enviar uma mensagem por e-mail.
+              Conte brevemente sobre o material ou a informação que deseja
+              compartilhar.
+            </p>
+
+            <a
+              href="mailto:pktech@gmail.com"
+              class="email-link"
+            >
+              <div class="contact-symbol">✉</div>
+              <div class="contact-detail">
+                <small>E-mail</small>
+                <strong>pktech@gmail.com</strong>
+              </div>
+            </a>
+          </div>
+
+          <div class="contact-people">
+
+            <a
+              href="https://wa.me/5512988379072"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="person-link"
+            >
+              <div class="contact-symbol">◉</div>
+              <div class="contact-detail">
+                <small>João Cezar</small>
+                <strong>(12) 98837-9072</strong>
+              </div>
+            </a>
+
+            <a
+              href="https://wa.me/5512997589776"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="person-link"
+            >
+              <div class="contact-symbol">◉</div>
+              <div class="contact-detail">
+                <small>Contato institucional</small>
+                <strong>(12) 99758-9776</strong>
+              </div>
+            </a>
+
+            <p class="whatsapp-note">
+              Os contatos permitem iniciar uma conversa pelo WhatsApp.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-main">
+
+        <a href="index.html" class="footer-brand">
+          <img src="b9998715-c020-44fe-b463-79dcab526c0f.jpg" alt="">
+          <div>
+            <strong>Fundação Pesquisa Lagoinha</strong>
+            <span>Preservando a história e a memória do município.</span>
+          </div>
+        </a>
+
+        <nav class="footer-links" aria-label="Navegação do rodapé">
+          <a href="index.html">Início</a>
+          <a href="lagoinha02.html">A Fundação</a>
+          <a href="lagoinha03.html">Conte sua história</a>
+          <a href="lagoinha04.html">Fundadores</a>
+          <a href="lagoinha05.html">Patrocinadores</a>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Fundação Pesquisa Lagoinha. Todos os direitos reservados.</span>
+        <span>Lagoinha · São Paulo</span>
+      </div>
+
+    </div>
+  </footer>
+
 
   <script>
-    
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled'); 
-          } else {
-        header.classList.remove('scrolled');
-      }
+    // Menu responsivo
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fechar menu" : "Abrir menu"
+      );
     });
 
-    window.addEventListener("load", () => {
-  document.body.classList.add("loaded");
-});
+    // Fecha o menu ao selecionar uma página
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = "☰";
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+      });
+    });
 
-function toggleMenu() {
-            const menu = document.getElementById('menu');
-            if (menu.style.display === 'block') {
-                menu.style.display = 'none';
-            } else {
-                menu.style.display = 'block';
-            }
+    // Animação de entrada dos elementos
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
+      });
+    }, {
+      threshold: 0.12
+    });
 
-
-        window.addEventListener('scroll', () => {
-  const header = document.getElementById('header');
-  if (window.scrollY > 50) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled'); 
-    }
-});
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
   </script>
+
 </body>
 </html>
